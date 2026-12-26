@@ -61,8 +61,8 @@ Reference: Rana A, Hardy MA, Halazun KJ, et al. Survival Outcomes Following Live
 American Journal of Transplantation 2008; 8:2537-2546.
 }
 \examples{
-soft_US(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 1, Albumin = 3.0, Dx = 0,
+soft_US(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 3.0, Dx = 0,
     ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 1,
     PVThrombosis = 0, Ascites = 1, PortalBleed = 0, DonorAge = 44, DonorCVA = 0,
-    DonorSCr = 1.2, National = 0, CIT = 8) # 7
+    DonorSCr = 1.2, National = 0, CIT = 8) # 5
 }

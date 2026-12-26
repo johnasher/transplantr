@@ -31,5 +31,5 @@ Reference: Nankivell BJ, Gruenwald SM, Allen RD, Chapman JR: Predicting glomerul
 after renal transplantation. Transplantation 1995; 59:1683-89.
 }
 \examples{
-nankivell_US(SCr = 1.33, Urea = 13.4, Weight = 65, Height = 172, Sex = "M") # 44.55
+nankivell_US(SCr = 1.33, Urea = 37.5, Weight = 65, Height = 172, Sex = "M") # 67.74
 }

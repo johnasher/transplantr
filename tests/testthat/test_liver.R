@@ -3,6 +3,8 @@ library(transplantr)
 
 test_that("UKELD gives correct result", {
   expect_equal(round(ukeld(1.0, 212, 54, 126), 2), 63.22)
+  expect_equal(ukeld(1.0, 212 / 17.1, 54 / 88.4, 126, units = "US"), ukeld(1.0, 212, 54, 126))
+  expect_equal(ukeld_US(1.0, 212 / 17.1, 54 / 88.4, 126), ukeld(1.0, 212, 54, 126))
 })
 
 test_that("MELD gives correct result", {
@@ -40,12 +42,19 @@ test_that("Liver DRI gives correct result", {
   expect_equal(round(liver_dri(age = 64, cod = "cva", eth = "white", dcd = 0, split = 0, share = "local", cit = 14, height = 170), 2), 1.88)
   expect_equal(round(liver_dri(age = 25, cod = "trauma", eth = "white", dcd = 0, split = 0, share = "local", cit = 14, height = 170), 2), 1.06)
   expect_equal(round(liver_dri(age = 25, cod = "trauma", eth = "white", dcd = 1, split = 0, share = "local", cit = 14, height = 170), 2), 1.60)
+  expect_equal(round(liver_dri(age = 25, cod = "trauma", eth = "white", dcd = 0, split = 0, share = "national", cit = 8, height = 170), 2), 1.28)
 })
 
 test_that("SOFT scores give correct results", {
-  expect_equal(soft(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 1, Albumin = 30, Dx = 0, ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 1, PVThrombosis = 0, Ascites = 1, PortalBleed = 0, DonorAge = 44, DonorCVA = 0, DonorSCr = 110, National = 0, CIT = 8), 7)
+  expect_equal(soft(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 30, Dx = 0, ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 1, PVThrombosis = 0, Ascites = 1, PortalBleed = 0, DonorAge = 44, DonorCVA = 0, DonorSCr = 110, National = 0, CIT = 8), 5)
   expect_equal(p_soft(Age = 65, BMI = 36, PrevTx = 2, AbdoSurg = 1, Albumin = 29, Dx = 0, ICU = 0, Admitted = 1, MELD = 32, LifeSupport = 0, Encephalopathy = 1, PVThrombosis = 1, Ascites = 1), 37)
+  # albumin 35 g/l and donor creatinine 100 µmol/l give no points, creatinine 200 µmol/l gives 2
+  expect_equal(soft(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 35, Dx = 0, ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 0, PVThrombosis = 0, Ascites = 0, PortalBleed = 0, DonorAge = 44, DonorCVA = 0, DonorSCr = 100, National = 0, CIT = 8), 0)
+  expect_equal(soft(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 35, Dx = 0, ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 0, PVThrombosis = 0, Ascites = 0, PortalBleed = 0, DonorAge = 44, DonorCVA = 0, DonorSCr = 200, National = 0, CIT = 8), 2)
+  expect_equal(soft_US(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 3.5, Dx = 0, ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 0, PVThrombosis = 0, Ascites = 0, PortalBleed = 0, DonorAge = 44, DonorCVA = 0, DonorSCr = 1.13, National = 0, CIT = 8), 0)
+  expect_equal(soft_US(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 3.5, Dx = 0, ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 0, PVThrombosis = 0, Ascites = 0, PortalBleed = 0, DonorAge = 44, DonorCVA = 0, DonorSCr = 2.26, National = 0, CIT = 8), 2)
   expect_equal(soft2(PSoft = 4, PortalBleed = 0, DonorAge = 61, DonorCVA = 1, DonorSCr = 140, National = 1, CIT = 12), 13)
+  expect_equal(soft2(PSoft = 4, PortalBleed = 0, DonorAge = c(15, 40, 61), DonorCVA = 1, DonorSCr = 140, National = 1, CIT = 12), c(8, 10, 13))
 })
 
 test_that("Pedi-SOFT score gives correct results", {

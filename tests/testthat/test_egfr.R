@@ -18,10 +18,9 @@ test_that("Cockcroft-Gault gives correct result", {
 })
 
 test_that("Nankivell gives correct result", {
-  expect_equal(round(nankivell(SCr = 118, Urea = 13.4, Weight = 65, Height = 172, Sex = "M"), 1), 44.5)
-  expect_equal(round(nankivell(SCr = 1.33, Urea = 38, Weight = 65, Height = 172, Sex = "M", Units = "US"), 1), 44.5)
-  expect_equal(round(nankivell_US(SCr = 1.33, Urea = 38, Weight = 65, Height = 172, Sex = "M"), 1), 44.5)
-
+  # 6.7 / 0.118 + 65 / 4 - 13.4 / 2 - 100 / 1.72^2 + 35
+  expect_equal(round(nankivell(SCr = 118, Urea = 13.4, Weight = 65, Height = 172, Sex = "M"), 2), 67.53)
+  expect_equal(round(nankivell_US(SCr = 1.33, Urea = 37.5, Weight = 65, Height = 172, Sex = "M"), 2), 67.74)
 })
 
 test_that("Nankivell-SPK gives correct result", {

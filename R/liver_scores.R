@@ -82,7 +82,7 @@ liver_dri <- function(age, cod, eth, dcd, split, share, cit, height) {
 	citvar = 0.010 * (cit - 8)
 	heightvar = 0.066 * (170 - height) / 10
 
-	exp(agevar + codvar + racevar + dcdvar + splitvar + citvar + heightvar)
+	exp(agevar + codvar + racevar + dcdvar + splitvar + sharevar + citvar + heightvar)
 }
 
 #' P-SOFT Score
@@ -198,7 +198,7 @@ p_soft_US = function(Age, BMI, PrevTx, AbdoSurg, Albumin, Dx, ICU, Admitted, MEL
 #' soft2(PSoft = 4, PortalBleed = 0, DonorAge = 61, DonorCVA = 1, DonorSCr = 140,
 #'     National = 1, CIT = 12) # 13
 soft2 <- function(PSoft, PortalBleed, DonorAge, DonorCVA, DonorSCr, National, CIT, Units = "SI") {
-	dagepts = ifelse(DonorAge >= 10 && DonorAge <= 20, -2,
+	dagepts = ifelse(DonorAge >= 10 & DonorAge <= 20, -2,
 			ifelse(DonorAge > 60, 3, 0))
 	if (Units == "SI") {
 	  DonorSCr = DonorSCr / 88.4
@@ -276,23 +276,18 @@ soft2_US = function(PSoft, PortalBleed, DonorAge, DonorCVA, DonorSCr, National, 
 #' @export
 #'
 #' @examples
-#' soft(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 1, Albumin = 30, Dx = 0,
+#' soft(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 30, Dx = 0,
 #'     ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 1,
 #'     PVThrombosis = 0, Ascites = 1, PortalBleed = 0, DonorAge = 44, DonorCVA = 0,
-#'     DonorSCr = 110, National = 0, CIT = 8) # 7
+#'     DonorSCr = 110, National = 0, CIT = 8) # 5
 soft <- function(Age, BMI, PrevTx, AbdoSurg, Albumin, Dx, ICU, Admitted,
 			MELD, LifeSupport, Encephalopathy, PVThrombosis, Ascites,
 			PortalBleed, DonorAge, DonorCVA, DonorSCr, National, CIT, Units = "SI") {
-  # convert units if needed
-  if (Units == "SI") {
-    Albumin = Albumin / 10
-    DonorSCr = DonorSCr / 88.4
-  }
   # calculate P-SOFT
 	ps = p_soft(Age, BMI, PrevTx, AbdoSurg, Albumin, Dx, ICU, Admitted,
-			MELD, LifeSupport, Encephalopathy, PVThrombosis, Ascites)
+			MELD, LifeSupport, Encephalopathy, PVThrombosis, Ascites, Units = Units)
 	# calculate SOFT
-	soft2(ps, PortalBleed, DonorAge, DonorCVA, DonorSCr, National, CIT)
+	soft2(ps, PortalBleed, DonorAge, DonorCVA, DonorSCr, National, CIT, Units = Units)
 }
 
 #' SOFT score (Survival Outcomes Following Liver Transplantation) (US units)
@@ -329,10 +324,10 @@ soft <- function(Age, BMI, PrevTx, AbdoSurg, Albumin, Dx, ICU, Admitted,
 #' @export
 #'
 #' @examples
-#' soft_US(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 1, Albumin = 3.0, Dx = 0,
+#' soft_US(Age = 35, BMI = 20, PrevTx = 0, AbdoSurg = 0, Albumin = 3.0, Dx = 0,
 #'     ICU = 0, Admitted = 0, MELD = 29, LifeSupport = 0, Encephalopathy = 1,
 #'     PVThrombosis = 0, Ascites = 1, PortalBleed = 0, DonorAge = 44, DonorCVA = 0,
-#'     DonorSCr = 1.2, National = 0, CIT = 8) # 7
+#'     DonorSCr = 1.2, National = 0, CIT = 8) # 5
 soft_US = function(Age, BMI, PrevTx, AbdoSurg, Albumin, Dx, ICU, Admitted,
                    MELD, LifeSupport, Encephalopathy, PVThrombosis, Ascites,
                    PortalBleed, DonorAge, DonorCVA, DonorSCr, National, CIT) {

@@ -27,5 +27,5 @@ development of a United Kingdom end-stage liver disease score. Transplantation
 2011; 92(4):469-76.
 }
 \examples{
-ukeld_US(INR = 2.0, bili = 1.8, creat = 170, Na = 130)
+ukeld_US(INR = 2.0, bili = 1.8, creat = 1.9, Na = 130)
 }
