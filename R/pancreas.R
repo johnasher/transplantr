@@ -44,7 +44,8 @@ pdri = function(age, sex, creat, eth, bmi, height, cva, cit, dcd, intent = c("SP
   cvavar = ifelse(cva == 1, 0.21018, 0)
 
   # might need to replace this with a try/except block to allow for mixed vectorised/non-vectorised use
-  cvavar2 = ifelse(cva == 1 && intent == "PAK", -0.28137, 0)
+  if (missing(intent)) intent = "SPK"
+  cvavar2 = ifelse(cva == 1 & intent == "PAK", -0.28137, 0)
 
   citvar = 0.014678 * (cit - 12)
   dcdvar = ifelse(dcd == 1, 0.33172, 0)

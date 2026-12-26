@@ -21,9 +21,9 @@
 #' @export
 #'
 #' @examples
-#' nankivell(SCr = 118, Urea = 13.4, Weight = 65, Height = 172, Sex = "M") # 44.55
+#' nankivell(SCr = 118, Urea = 13.4, Weight = 65, Height = 172, Sex = "M") # 67.53
 nankivell = function(SCr, Urea, Weight, Height, Sex, Units = "SI") {
-  # convert creatinine to mg/dl and BUN to urea
+  # convert creatinine to µmol/l and BUN to urea
   if (Units == "US") {
     SCr = SCr * 88.4
     Urea = bun_to_urea(Urea)
@@ -32,7 +32,8 @@ nankivell = function(SCr, Urea, Weight, Height, Sex, Units = "SI") {
   # conversion factor for Sex
   corr = ifelse(Sex == "M", 35, 25)
 
-  6.7 / (SCr * 88.42) + 0.25 * Weight -0.5 * Urea -100 / Height ^ 2 + corr
+  # the formula needs creatinine in mmol/l and height in metres
+  6.7 / (SCr / 1000) + 0.25 * Weight - 0.5 * Urea - 100 / (Height / 100) ^ 2 + corr
 }
 
 #' eGFR using Nankivell formula (US units)
@@ -55,7 +56,7 @@ nankivell = function(SCr, Urea, Weight, Height, Sex, Units = "SI") {
 #' @export
 #'
 #' @examples
-#' nankivell_US(SCr = 1.33, Urea = 13.4, Weight = 65, Height = 172, Sex = "M") # 44.55
+#' nankivell_US(SCr = 1.33, Urea = 37.5, Weight = 65, Height = 172, Sex = "M") # 67.74
 nankivell_US = function(SCr, Urea, Weight, Height, Sex) {
   nankivell(SCr, Urea, Weight, Height, Sex, Units = "US")
 }

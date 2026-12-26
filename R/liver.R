@@ -19,8 +19,8 @@
 #' ukeld(INR = 1.0, bili = 212, creat = 54, Na = 126)
 ukeld = function(INR, bili, creat, Na, units = "SI") {
   if (units == "US") {
-    bili = bili / 17.1
-    creat = creat / 88.4
+    bili = bili * 17.1
+    creat = creat * 88.4
   }
 
   5.395 * log(INR) +
@@ -47,13 +47,9 @@ ukeld = function(INR, bili, creat, Na, units = "SI") {
 #' @export
 #'
 #' @examples
-#' ukeld_US(INR = 2.0, bili = 1.8, creat = 170, Na = 130)
+#' ukeld_US(INR = 2.0, bili = 1.8, creat = 1.9, Na = 130)
 ukeld_US = function(INR, bili, creat, Na) {
-  5.395 * log(INR) +
-    1.485 * log(creat / 88.4) +
-    3.13 * log(bili / 17.1) -
-    81.565 * log(Na) +
-    435
+  ukeld(INR, bili, creat, Na, units = "US")
 }
 
 #' MELD score

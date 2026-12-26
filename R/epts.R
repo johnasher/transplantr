@@ -21,7 +21,7 @@
 #' raw_epts(age = 52.8788501, dm = 0, prev_tx = 0, dx = 0) # 1.440306
 #' raw_epts(age = 22.5242984, dm = 1, prev_tx = 1, dx = 6.8747433) # 1.868751
 raw_epts <- function(age, dm, prev_tx, dx) {
-  agebase = max(age - 25, 0)
+  agebase = pmax(age - 25, 0)
   agevar = 0.047 * agebase - 0.015 * dm * agebase
   prevtxvar = 0.398 * prev_tx - 0.237 * dm * prev_tx
   log_dx = log(dx + 1)

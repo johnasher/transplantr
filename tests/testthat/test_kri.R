@@ -45,6 +45,7 @@ test_that("EPTS raw is correct", {
   expect_equal(round(raw_epts(age = 23.5838467, dm = 0, prev_tx = 1, dx = 5.0814511), 3), 0.967)
   expect_equal(round(raw_epts(age = 52.8788501, dm = 0, prev_tx = 0, dx = 0), 3), 1.440)
   expect_equal(round(raw_epts(age = 22.5242984, dm = 1, prev_tx = 1, dx = 6.8747433), 3), 1.869)
+  expect_equal(raw_epts(age = c(30, 70), dm = 0, prev_tx = 0, dx = 0), c(raw_epts(30, 0, 0, 0), raw_epts(70, 0, 0, 0)))
 })
 
 test_that("EPTS percentile is correct", {
